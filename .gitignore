@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# 데이터 및 로그
+data/
+logs/*.log
+
+# 설정 파일 (민감 정보)
+config/credentials.yaml
+# 주의: config.yaml에는 자격증명을 저장하지 마세요.
+# 자격증명은 CLI 또는 환경 변수로 제공하세요.
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 기타
+.DS_Store
+*.bak

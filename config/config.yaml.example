@@ -1,0 +1,28 @@
+# SonarQube Background Tasks Collector Configuration
+# 이 파일을 config.yaml로 복사하여 사용하세요.
+# 주의: 자격증명(username, password)은 이 파일에 저장하지 마세요.
+# CLI 프롬프트, 환경 변수, 또는 CLI 인수로 제공하세요.
+
+scraper:
+  url: "http://174.100.29.236:9050/sonarqube/admin/background_tasks"
+  # username과 password는 보안을 위해 CLI에서 입력받거나 환경 변수로 설정하세요
+  # username: ""  # 사용하지 않음 (CLI 또는 환경 변수 사용)
+  # password: ""  # 사용하지 않음 (CLI 또는 환경 변수 사용)
+  headless: false  # 디버깅용, 백그라운드 실행 시 true로 변경
+  wait_timeout: 30000  # 30초
+  
+data:
+  collection_date: "today"  # today, yesterday, custom
+  date_format: "YYYY-MM-DD"  # SonarQube 날짜 형식
+  save_directory: "./data"
+  log_directory: "./logs"
+  
+storage:
+  format: "csv"  # csv, json, txt
+  duplicate_check: true  # 중복 방지 활성화
+  
+scheduler:
+  enabled: false  # 스케줄링 활성화 여부
+  daily_time: "00:00"  # 매일 실행 시간
+  timezone: "Asia/Seoul"
+
